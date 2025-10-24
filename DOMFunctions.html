@@ -1,0 +1,44 @@
+
+<!-- <!DOCTYPE html>
+<html>
+<head>
+  <title>Get Elements by Class Name</title>
+</head>
+<body>
+  <div class="item">Good Morning</div>
+  
+  <script>
+    
+    const item = document.getElementsByClassName("item");
+    console.log(item);
+  </script>
+</body>
+</html> -->
+
+
+
+
+<!-- Class name -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" class="myname" placeholder="entername">
+    <button class="SunmitBtn">Submit</button>
+
+</body>
+<script>
+    const myname=document.getElementsByClassName('myname')[0];
+    const SubmitBtn=document.getElementByClassName('Submitbtn')[0];
+    SubmitBtn.onClick = () => {
+        console.log('name entered',myname.value);
+                    localStorage.setItem('studentname',myname.value);
+        const savedname=localStorage.getItem('studentname');
+        console.log('saved Name',savedname);
+    }
+</script>
+</html> 

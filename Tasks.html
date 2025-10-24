@@ -1,0 +1,234 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Layout</title>
+  <style>
+    body {
+      font-family: Arial;
+      background-color: #fc1919;
+      color: rgb(16, 3, 3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      background: #950404;
+      color: rgb(19, 1, 1);
+      padding: 24px;
+      border-radius: 18px;
+      max-width: 700px;
+      transition: all 0.7s ease;
+    }
+
+    .container img {
+      width: 300px;
+      border-radius: 10px;
+    }
+
+    .text {
+      max-width: 250px;
+    }
+
+    .buttons {
+      margin-top: 15px;
+    }
+
+    button {
+      margin: 5px;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      background-color: #d50909db;
+      color: white;
+      font-size: 15px;
+      transition: background 0.5s;
+    }
+
+
+    .layout1 { flex-direction: row; }
+    .layout2 { flex-direction: row-reverse; }
+  </style>
+</head>
+<body>
+
+  <h1>Layout</h1>
+
+  <div class="container layout1" id="layout">
+    <img src="T2.jpg" id="mainImg">
+    <div class="text">
+      <h2>MARVEL</h2>
+      <p>Marvel presents.</p>
+      <p>AVENGERS.</p>
+      <p>Cinematic universe.</p>
+    </div>
+  </div>
+
+  <div class="buttons">
+    <button onclick="document.getElementById('layout').className='container layout1'">Layout 1</button>
+    <button onclick="document.getElementById('layout').className='container layout2'">Layout 2</button>
+    
+  </div>
+
+</body>
+</html> -->
+
+
+//LOGIN and REGISTER
+<!-- <!DOCTYPE html>
+<html>
+<head>
+  
+</head>
+<body>
+
+  <h2>Register or Login</h2>
+
+  <input type="text" placeholder="Enter username" id="tempUsername">
+  <br>
+  <input type="password" placeholder="Enter password" id="tempPassword">
+  
+
+  <button onclick="register()">Register</button>
+  <button onclick="login()">Login</button>
+
+ 
+
+  <script>
+    function setInputIds() {
+      username=document.getElementById("tempUsername")
+      password=document.getElementById("tempPassword")
+
+    }
+
+    setInputIds();
+
+    function register() {
+     
+     
+
+      localStorage.setItem("savedUsername", username.value);
+      localStorage.setItem("savedPassword", password.value);
+
+     
+      
+    }
+
+    function login() {
+     
+
+      var savedUsername = localStorage.getItem("savedUsername");
+      var savedPassword = localStorage.getItem("savedPassword");
+    }
+
+    // function unclick(a){
+    //   if(a=='register'){
+    //     register();
+    //   }
+    //   else{
+    //     login();
+    //   }
+    // }
+
+
+
+    //   if (username === Pavani && password === 2504) {
+        
+    //    console.log("Login Successful");
+    //   } else {
+       
+    //     console.log("Invalid Credentials");
+    //   }
+    // }
+  </script>
+
+</body>
+</html> -->
+
+
+
+
+
+<!-- <!DOCTYPE html>
+<html>
+<head>
+  
+</head>
+<body>
+
+  <h2>Register or Login</h2>
+  <input type="text" placeholder="Enter username" id="tempUsername">
+  <br>
+  <input type="password" placeholder="Enter password" id="tempPassword"> 
+  <button onclick="register()">Register</button>
+  <button onclick="login()">Login</button>
+  <script>
+    function setInputIds() {
+      username=document.getElementById("tempUsername")
+      password=document.getElementById("tempPassword")
+
+    }
+    setInputIds();
+    function register() {   
+      localStorage.setItem("savedUsername", username.value);
+      localStorage.setItem("savedPassword", password.value);
+    }
+    function login() {
+     
+      var savedUsername = localStorage.getItem("savedUsername");
+      var savedPassword = localStorage.getItem("savedPassword");
+
+      if(username.value==savedUsername&&password.value==savedPassword){
+        console.log("login sucess")
+      }
+      else{
+        console.log("not sucess")
+      }
+    }
+  </script>
+</body>
+</html>
+ -->
+
+
+
+<!-- Submit button
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <input type="text" class="myname" placeholder="Enter name">
+  <button class="submitBtn">Submit</button>
+
+  <script>
+    const myname = document.getElementsByClassName("myname")[0];
+    const submitBtn = document.getElementsByClassName("submitBtn")[0];
+
+
+    let buttons = document.getElementsByTagName('button');
+      buttons[0].style.color = 'green';
+      buttons[0].style.backgroundColor='red';
+    
+    
+
+    submitBtn.onclick = () => {
+      console.log('Name entered:', myname.value);
+      localStorage.setItem('studentname', myname.value);
+      const savedname = localStorage.getItem('studentname');
+      console.log('Saved name:', savedname);
+    }
+  </script>
+</body>
+</html> -->

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Login/Register</title>
+</head>
+<body>
+  <h2>Login / Register</h2>
+
+  <input type="text" id="username" placeholder="Enter Username"><br><br>
+  <input type="password" id="password" placeholder="Enter Password"><br><br>
+
+  <button onclick="register()">Register</button>
+  <button onclick="login()">Login</button>
+
+  <script>
+    const username = document.getElementById("username");
+    const password = document.getElementById("password");
+
+  
+    function register() {
+      if (localStorage.getItem("username")) {
+        console.log("A user is already registered. Please log in instead.");
+        return;
+      }
+
+      if (username.value && password.value) {
+        localStorage.setItem("username", username.value);
+        localStorage.setItem("password", password.value);
+        console.log("User registered successfully!");
+      } else {
+        console.log("Please enter both username and password.");
+      }
+    }
+
+    
+    function login() {
+      const savedUsername = localStorage.getItem("username");
+      const savedPassword = localStorage.getItem("password");
+      
+      if (username.value !== savedUsername) {
+        console.log("Username not found!");
+        return;
+      }
+
+      if (password.value === savedPassword) {
+        console.log("Login successful!");
+      } else {
+        console.log("Incorrect password! Let's reset it.");
+        resetPassword();
+      }
+    }
+
+    
+    function resetPassword() {
+      const newPassword = prompt("Enter your new password:");
+      if (newPassword) {
+        localStorage.setItem("password", newPassword);
+        console.log("Password reset successfully! You can now log in with your new password.");
+      } else {
+        console.log("Password reset cancelled.");
+      }
+    }
+  </script>
+</body>
+</html>

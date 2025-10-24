@@ -1,0 +1,162 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>form validation example</h2>
+    <form onsubmit="return validationform()">
+    <label> username:</label>
+    <input type="text"id='username'placeholder='enter usename'>
+    <input type="text"id='email'placeholder='enter email'>
+    <input type="text"id='password'placeholder='enter password'>
+    <p id="errormessage"></p>
+    <button type="submit">submit</button>
+    </form>
+</body>
+<script>
+    function validationform(){
+        let username=document.getElementById('username').value.trim();
+        let email=document.getElementById('email').value.trim();
+        let password=document.getElementById('password').value.trim();
+        let errormessage=document.getElementById('errormessage');
+        errormessage.innerText='';
+        const lowercase=/[a-z]/;
+        const uppercase=/[A-Z]/;
+        const numbers=/[0-9]/;
+        const specialChars=/[!@#$%^&;:.,*(){}|<>]/;
+
+        if( username===''|| email===''|| password===''){
+            errormessage.innerText='All fields are required';
+            return false;
+        }
+        let emailpattern= /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+        if(!email.match(emailpattern)){
+            errormessage.innerText = 'please enter a valid email';
+            return false;
+        }
+        if(password.length<8){
+            errormessage.innerText='Password must be at least 8 characters';
+            return false;
+        }
+        if(!lowercase.test(password)) {
+            errormessage.innerText='password contain atleast one lowercase letter';
+            return false;
+        }
+        if(!uppercase.test(password)) {
+            errormessage.innerText='password contain atleast one uppercase letter';
+            return false;
+        }
+        if(!numbers.test(password)) {
+            errormessage.innerText='password contain atleast one number';
+            return false;
+        }
+        if(!specialChars.test(password)) {
+            errormessage.innerText='password contain atleast one special character';
+            return false;
+        }
+        alert('Form submitted successfully');
+        return true;
+
+    }
+</script>
+</html> -->
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Form with Local Storage</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f3f4f6;
+      padding: 20px;
+    }
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 300px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input {
+      width: 100%;
+      margin: 8px 0;
+      padding: 8px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    #error-message {
+      color: red;
+      font-weight: bold;
+    }
+    button {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Simple Form Validation</h2>
+
+  <form onsubmit="return validateForm()">
+    <input type="text" id="username" placeholder="Username"><br>
+    <input type="text" id="email" placeholder="Email"><br>
+    <input type="password" id="password" placeholder="Password"><br>
+    <p id="error-message"></p>
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    function validateForm() {
+      let username = document.getElementById("username").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let password = document.getElementById("password").value.trim();
+      let error = document.getElementById("error-message");
+
+      error.innerText = "";
+
+      if (!username || !email || !password) {
+        error.innerText = "All fields are required!";
+        return false;
+      }
+
+      let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!email.match(emailPattern)) {
+        error.innerText = "Invalid email!";
+        return false;
+      }
+
+      if (password.length < 6) {
+        error.innerText = "Password must be at least 6 characters!";
+        return false;
+      }
+
+      // Save to local storage
+      localStorage.setItem("username", username);
+      localStorage.setItem("email", email);
+      localStorage.setItem("password", password);
+
+      alert("Form submitted and saved!");
+      return true;
+    }
+
+    // Load saved data when page loads
+    window.onload = function() {
+      document.getElementById("username").value = localStorage.getItem("username") || "";
+      document.getElementById("email").value = localStorage.getItem("email") || "";
+      document.getElementById("password").value = localStorage.getItem("password") || "";
+    };
+  </script>
+
+</body>
+</html>

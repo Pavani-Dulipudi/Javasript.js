@@ -1,0 +1,64 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Toggle Image</title>
+</head>
+<body>
+    <img src="T2.jpg" id="img" style="width:200px;">
+    <button onclick="toggle()">Change</button>
+
+    <script>
+        function toggle() {
+            let img = document.getElementById("img");
+            img.src = (img.src.includes("T2.jpg")) ? "T4.jpg" : "T2.jpg";
+        }
+    </script>
+</body>
+</html> -->
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Image Change</title>
+</head>
+<body>
+    <img src="T2.jpg" id="img" style="width:200px;">
+    <button onclick="changeImg()">
+        Change
+    </button>
+
+    <script>
+        let c = 0
+        function changeImg() {
+            let img = document.getElementById("img");
+            if (c % 2 === 0)
+                img.src = "T4.jpg";
+            else
+                img.src = "T2.jpg";
+            c++;
+        }
+    </script>
+</body>
+</html> -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <img src="T2.jpg" id='T2' style="width: 200px">
+   <img src="T4.jpg" id='T4' style="width: 200px">
+    <button type="button" onclick="document.getElementById('T2').src='T4.jpg'">
+        change
+    </button>
+</body>
+</html>
